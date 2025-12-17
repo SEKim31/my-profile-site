@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!--
+    🎯 이 파일이 하는 일: 김성은님의 프로필 웹사이트의 뼈대(구조)를 만들어요
+
+    💡 쉽게 말하면: 집을 지을 때 기둥과 벽을 세우는 것처럼,
+       웹페이지의 각 부분들을 어디에 배치할지 정하는 설계도예요!
+-->
+
+<head>
+    <!-- ========================= -->
+    <!-- 📋 메타 정보 (웹페이지 설정) -->
+    <!-- ========================= -->
+
+    <!-- 🔤 문자 인코딩 설정: 한글이 깨지지 않게 해줘요 -->
+    <meta charset="UTF-8">
+
+    <!-- 📱 반응형 설정: 휴대폰에서도 예쁘게 보이게 해줘요 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 🏷️ 브라우저 탭에 표시될 제목 -->
+    <title>김성은 | Business Developer</title>
+
+    <!-- ========================= -->
+    <!-- 🎨 스타일시트 연결 -->
+    <!-- ========================= -->
+
+    <!-- 🌐 Tailwind CSS CDN: 미리 만들어진 스타일을 인터넷에서 가져와요 -->
+    <!-- CDN = Content Delivery Network (인터넷에서 파일을 빠르게 가져오는 서비스) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 📝 우리가 직접 만든 추가 스타일 파일 -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 🔧 Tailwind 커스텀 설정 -->
+    <script>
+        // Tailwind에게 "이런 색상들을 사용할 거야"라고 알려주는 설정
+        tailwind.config = {
+            theme: {
+                extend: {
+                    // 🎨 커스텀 색상 정의 (블루 계열)
+                    colors: {
+                        // primary = 메인 색상 (진한 네이비)
+                        primary: {
+                            DEFAULT: '#1e3a5f',  // 기본 네이비
+                            light: '#2d5a87',   // 밝은 네이비
+                            dark: '#0f1f33',    // 어두운 네이비
+                        },
+                        // accent = 강조 색상 (하늘색)
+                        accent: {
+                            DEFAULT: '#38bdf8',  // 기본 하늘색
+                            light: '#7dd3fc',   // 밝은 하늘색
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+    <!--
+        📦 body 태그: 실제로 화면에 보이는 모든 내용이 들어가는 곳
+
+        🎨 Tailwind 클래스 설명:
+        - bg-gray-50: 배경색을 아주 연한 회색으로
+        - text-gray-800: 글자색을 진한 회색으로
+    -->
+
+    <!-- ====================================== -->
+    <!-- 🧭 네비게이션 바 (상단 메뉴) -->
+    <!-- ====================================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <!--
+            🎯 이 부분이 하는 일: 화면 맨 위에 고정되어 있는 메뉴바
+
+            🎨 Tailwind 클래스 설명:
+            - fixed: 스크롤해도 항상 같은 위치에 고정
+            - top-0 left-0 right-0: 화면 맨 위, 왼쪽 끝에서 오른쪽 끝까지
+            - z-50: 다른 요소들 위에 표시 (숫자가 클수록 위에 표시)
+            - transition-all duration-300: 스타일 변경 시 0.3초 동안 부드럽게 변화
+        -->
+
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <!--
+                🎨 클래스 설명:
+                - max-w-6xl: 최대 너비를 제한 (너무 넓어지지 않게)
+                - mx-auto: 가로 방향으로 가운데 정렬
+                - px-4: 좌우 패딩(안쪽 여백) 16px
+                - py-4: 상하 패딩 16px
+            -->
+
+            <div class="flex justify-between items-center">
+                <!--
+                    🎨 클래스 설명:
+                    - flex: 자식 요소들을 가로로 나란히 배치
+                    - justify-between: 양 끝으로 떨어뜨려 배치
+                    - items-center: 세로 방향으로 가운데 정렬
+                -->
+
+                <!-- 🏷️ 로고 (이름) -->
+                <a href="#home" class="text-xl font-bold text-primary">
+                    김성은
+                </a>
+
+                <!-- 📱 모바일 메뉴 버튼 (햄버거 아이콘) -->
+                <!-- md:hidden = 화면이 중간 크기(768px) 이상이면 숨김 -->
+                <button id="mobile-menu-btn" class="md:hidden text-primary p-2">
+                    <!-- 🍔 햄버거 아이콘 (세 줄) - SVG로 직접 그림 -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+                <!-- 🖥️ 데스크톱 메뉴 -->
+                <!-- hidden md:flex = 작은 화면에서는 숨기고, 중간 크기 이상에서는 flex로 표시 -->
+                <div id="nav-menu" class="hidden md:flex space-x-8">
+                    <!-- space-x-8 = 메뉴 항목들 사이에 32px 간격 -->
+
+                    <a href="#home" class="nav-link text-gray-600 hover:text-primary transition-colors">홈</a>
+                    <a href="#about" class="nav-link text-gray-600 hover:text-primary transition-colors">소개</a>
+                    <a href="#skills" class="nav-link text-gray-600 hover:text-primary transition-colors">기술</a>
+                    <a href="#projects" class="nav-link text-gray-600 hover:text-primary transition-colors">프로젝트</a>
+                    <a href="#contact" class="nav-link text-gray-600 hover:text-primary transition-colors">연락처</a>
+                </div>
+            </div>
+
+            <!-- 📱 모바일 메뉴 (드롭다운) -->
+            <!-- 기본적으로 숨겨져 있다가 햄버거 버튼 클릭 시 나타남 -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <!-- flex-col = 세로 방향으로 쌓기 -->
+                    <!-- space-y-4 = 항목들 사이에 16px 간격 -->
+
+                    <a href="#home" class="mobile-nav-link text-gray-600 hover:text-primary">홈</a>
+                    <a href="#about" class="mobile-nav-link text-gray-600 hover:text-primary">소개</a>
+                    <a href="#skills" class="mobile-nav-link text-gray-600 hover:text-primary">기술</a>
+                    <a href="#projects" class="mobile-nav-link text-gray-600 hover:text-primary">프로젝트</a>
+                    <a href="#contact" class="mobile-nav-link text-gray-600 hover:text-primary">연락처</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ====================================== -->
+    <!-- 🦸 Hero 섹션 (첫 화면 / 메인 소개) -->
+    <!-- ====================================== -->
+    <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-primary-light text-white pt-16">
+        <!--
+            🎯 이 부분이 하는 일: 웹사이트에 들어왔을 때 가장 먼저 보이는 큰 화면
+
+            🎨 Tailwind 클래스 설명:
+            - min-h-screen: 최소 높이를 화면 전체 높이로
+            - flex items-center justify-center: 내용을 정확히 가운데에 배치
+            - bg-gradient-to-br: 왼쪽 위에서 오른쪽 아래로 그라데이션
+            - from-primary to-primary-light: 진한 네이비에서 밝은 네이비로
+            - pt-16: 위쪽 패딩 (네비게이션 바가 가리지 않게)
+        -->
+
+        <div class="text-center px-4 fade-in">
+            <!-- 👤 프로필 아바타 (기본 아이콘) -->
+            <div class="w-32 h-32 mx-auto mb-8 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                <!--
+                    🎨 클래스 설명:
+                    - w-32 h-32: 가로세로 128px
+                    - mx-auto: 가로 가운데 정렬
+                    - mb-8: 아래 마진 32px
+                    - bg-white/20: 흰색 배경, 20% 투명도
+                    - rounded-full: 완전한 원형
+                    - backdrop-blur-sm: 뒤 배경을 살짝 흐리게 (유리 효과)
+                -->
+
+                <!-- 👤 사람 모양 아이콘 (SVG) -->
+                <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </div>
+
+            <!-- 👋 인사말 -->
+            <p class="text-accent text-lg mb-2">안녕하세요, 저는</p>
+
+            <!-- 📛 이름 -->
+            <h1 class="text-5xl md:text-6xl font-bold mb-4">김성은</h1>
+            <!-- md:text-6xl = 중간 크기 이상 화면에서는 더 큰 글씨 -->
+
+            <!-- 💼 직업 -->
+            <p class="text-xl md:text-2xl text-accent-light mb-8">Business Developer</p>
+
+            <!-- 📝 한 줄 소개 -->
+            <p class="text-lg text-white/80 max-w-xl mx-auto mb-8">
+                KT에서 AI, Cloud 등 IT 사업개발을 하고 있습니다.
+            </p>
+
+            <!-- 🔘 버튼들 -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <!-- sm:flex-row = 작은 화면에서는 세로, 그 이상에서는 가로 배치 -->
+
+                <!-- 📬 연락하기 버튼 -->
+                <a href="#contact" class="px-8 py-3 bg-accent hover:bg-accent-light text-primary font-semibold rounded-full transition-all transform hover:scale-105">
+                    연락하기
+                </a>
+
+                <!-- 📂 프로젝트 보기 버튼 -->
+                <a href="#projects" class="px-8 py-3 border-2 border-white/50 hover:border-white text-white rounded-full transition-all transform hover:scale-105">
+                    프로젝트 보기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- 👤 About 섹션 (자기 소개) -->
+    <!-- ====================================== -->
+    <section id="about" class="py-20 px-4 bg-white">
+        <!-- py-20 = 위아래 패딩 80px -->
+
+        <div class="max-w-4xl mx-auto">
+            <!-- 📌 섹션 제목 -->
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl font-bold text-primary mb-4">About Me</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+                <!-- 제목 아래 장식 줄 -->
+            </div>
+
+            <!-- 📝 소개 내용 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center fade-in">
+                <!--
+                    🎨 클래스 설명:
+                    - grid: 격자 레이아웃 사용
+                    - md:grid-cols-2: 중간 크기 이상에서 2열로 나누기
+                    - gap-12: 격자 사이 간격 48px
+                -->
+
+                <!-- 왼쪽: 이미지/아이콘 영역 -->
+                <div class="bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-8 text-center">
+                    <!-- 💼 비즈니스 아이콘 -->
+                    <svg class="w-32 h-32 mx-auto text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
+                    </svg>
+                    <p class="mt-4 text-gray-600">IT 사업개발 전문가</p>
+                </div>
+
+                <!-- 오른쪽: 텍스트 영역 -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-primary mb-4">
+                        IT 사업개발의 새로운 가능성을 탐구합니다
+                    </h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        <!-- leading-relaxed = 줄 간격을 여유롭게 -->
+                        저는 KT에서 AI, Cloud 등 첨단 IT 기술을 기반으로 한 사업개발을 담당하고 있습니다.
+                        기술과 비즈니스의 교차점에서 새로운 가치를 창출하는 것에 열정을 가지고 있습니다.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        웹 개발에도 관심을 갖고 HTML, CSS, JavaScript를 학습하며
+                        기술에 대한 이해도를 넓혀가고 있습니다.
+                    </p>
+
+                    <!-- 📊 하이라이트 정보 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-2xl font-bold text-accent">KT</p>
+                            <p class="text-sm text-gray-500">현재 소속</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-2xl font-bold text-accent">AI & Cloud</p>
+                            <p class="text-sm text-gray-500">전문 분야</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- 🛠️ Skills 섹션 (핵심 역량) -->
+    <!-- ====================================== -->
+    <section id="skills" class="py-20 px-4 bg-white">
+        <!--
+            🎨 변경사항:
+            - 배경색을 bg-gray-50에서 bg-white로 변경 (더 밝고 깔끔하게)
+        -->
+        <div class="max-w-4xl mx-auto">
+            <!-- 📌 섹션 제목 -->
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Core Skills</h2>
+                <!-- text-primary에서 text-gray-800로 변경 (더 진하고 가독성 높게) -->
+                <div class="w-20 h-1 bg-blue-500 mx-auto"></div>
+                <p class="mt-4 text-gray-600">사업개발 전문가로서 갖춘 핵심 역량</p>
+            </div>
+
+            <!-- 🛠️ 스킬 카드들 -->
+            <div class="grid md:grid-cols-3 gap-8 fade-in">
+                <!--
+                    💡 쉽게 말하면: 3개의 핵심 역량을 카드 형태로 나란히 보여줘요
+                    사업개발 전문가에게 필요한 스킬들로 구성했어요!
+                -->
+
+                <!-- 전략적 사고 카드 -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl shadow-md hover:shadow-xl transition-all text-center skill-card border border-blue-100">
+                    <!--
+                        🎨 변경사항:
+                        - 배경을 그라데이션으로 (밝고 부드러운 느낌)
+                        - 테두리 추가로 카드 구분 명확하게
+                        - rounded-2xl로 더 둥글게
+                    -->
+
+                    <!-- 전략 아이콘 (체스 말/타겟 모양) -->
+                    <div class="w-16 h-16 mx-auto mb-5 bg-blue-500 rounded-2xl flex items-center justify-center shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <!-- 타겟/목표 아이콘 -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">전략적 사고</h3>
+                    <!-- font-semibold에서 font-bold로, text-primary에서 text-gray-800로 (더 진하게) -->
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        <!-- text-gray-600에서 text-gray-700으로 (더 진하게) -->
+                        시장 기회를 발굴하고 사업 전략을 수립합니다.
+                        데이터 기반의 의사결정으로 비즈니스 성장을 이끕니다.
+                    </p>
+                </div>
+
+                <!-- 시장 분석 카드 -->
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-8 rounded-2xl shadow-md hover:shadow-xl transition-all text-center skill-card border border-emerald-100">
+                    <!-- 차트/분석 아이콘 -->
+                    <div class="w-16 h-16 mx-auto mb-5 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <!-- 차트 아이콘 -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">시장 분석</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        AI, Cloud 등 IT 시장 동향을 분석하고
+                        경쟁사 대비 차별화 포인트를 도출합니다.
+                    </p>
+                </div>
+
+                <!-- 파트너십 구축 카드 -->
+                <div class="bg-gradient-to-br from-violet-50 to-purple-50 p-8 rounded-2xl shadow-md hover:shadow-xl transition-all text-center skill-card border border-violet-100">
+                    <!-- 악수/협력 아이콘 -->
+                    <div class="w-16 h-16 mx-auto mb-5 bg-violet-500 rounded-2xl flex items-center justify-center shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <!-- 사람들/협력 아이콘 -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">파트너십 구축</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        B2B 협력 관계를 구축하고 관리합니다.
+                        Win-Win 할 수 있는 비즈니스 모델을 설계합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- 💼 Projects 섹션 (포트폴리오) -->
+    <!-- ====================================== -->
+    <section id="projects" class="py-20 px-4 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <!-- 📌 섹션 제목 -->
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl font-bold text-primary mb-4">Projects</h2>
+                <div class="w-20 h-1 bg-accent mx-auto mb-4"></div>
+                <p class="text-gray-600">제가 작업한 프로젝트들입니다</p>
+            </div>
+
+            <!-- 🗂️ 프로젝트 카드들 -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 fade-in">
+                <!-- lg:grid-cols-3 = 큰 화면에서는 3열 -->
+
+                <!-- 프로젝트 1 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2 project-card">
+                    <!--
+                        🎨 클래스 설명:
+                        - overflow-hidden: 넘치는 내용은 숨김
+                        - transform hover:-translate-y-2: 마우스 올리면 위로 살짝 떠오름
+                    -->
+
+                    <!-- 프로젝트 이미지 영역 -->
+                    <div class="h-48 bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+
+                    <!-- 프로젝트 정보 -->
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-primary mb-2">개인 포트폴리오 웹사이트</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            HTML, CSS, JavaScript와 Tailwind CSS를 활용하여 만든 반응형 포트폴리오 웹사이트입니다.
+                        </p>
+
+                        <!-- 기술 태그 -->
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">HTML</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">CSS</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 2 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2 project-card">
+                    <div class="h-48 bg-gradient-to-br from-accent to-blue-400 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-primary mb-2">데이터 대시보드</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            비즈니스 데이터를 시각화하여 인사이트를 얻을 수 있는 대시보드 프로젝트입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">JavaScript</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Chart.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 3 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2 project-card">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-400 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-primary mb-2">모바일 앱 랜딩페이지</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            앱 서비스를 소개하는 모던한 랜딩페이지입니다. 반응형 디자인이 적용되었습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">HTML</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- 📬 Contact 섹션 (연락처) -->
+    <!-- ====================================== -->
+    <section id="contact" class="py-20 px-4 bg-gradient-to-br from-primary to-primary-light text-white">
+        <div class="max-w-4xl mx-auto">
+            <!-- 📌 섹션 제목 -->
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl font-bold mb-4">Contact</h2>
+                <div class="w-20 h-1 bg-accent mx-auto mb-4"></div>
+                <p class="text-white/80">궁금한 점이 있으시면 연락주세요!</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 fade-in">
+                <!-- 왼쪽: 연락처 정보 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6">연락처 정보</h3>
+
+                    <!-- 📧 이메일 -->
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-white/60 text-sm">이메일</p>
+                            <p id="email-text" class="font-medium">processminer77@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <!-- 📋 이메일 복사 버튼 -->
+                    <button id="copy-email-btn" class="px-6 py-3 bg-accent hover:bg-accent-light text-primary font-semibold rounded-full transition-all transform hover:scale-105 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                        </svg>
+                        이메일 복사하기
+                    </button>
+
+                    <!-- ✅ 복사 완료 메시지 (처음에는 숨김) -->
+                    <p id="copy-success" class="mt-3 text-accent hidden">
+                        ✓ 클립보드에 복사되었습니다!
+                    </p>
+                </div>
+
+                <!-- 오른쪽: 연락 폼 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6">메시지 보내기</h3>
+
+                    <form id="contact-form" class="space-y-4">
+                        <!-- space-y-4 = 각 입력창 사이에 16px 간격 -->
+
+                        <!-- 이름 입력 -->
+                        <div>
+                            <label class="block text-sm text-white/80 mb-2">이름</label>
+                            <input
+                                type="text"
+                                name="name"
+                                placeholder="홍길동"
+                                class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-accent transition-colors"
+                            >
+                            <!--
+                                🎨 클래스 설명:
+                                - w-full: 너비 100%
+                                - focus:outline-none: 포커스 시 기본 테두리 없앰
+                                - focus:border-accent: 포커스 시 테두리 색상 변경
+                            -->
+                        </div>
+
+                        <!-- 이메일 입력 -->
+                        <div>
+                            <label class="block text-sm text-white/80 mb-2">이메일</label>
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="example@email.com"
+                                class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-accent transition-colors"
+                            >
+                        </div>
+
+                        <!-- 메시지 입력 -->
+                        <div>
+                            <label class="block text-sm text-white/80 mb-2">메시지</label>
+                            <textarea
+                                name="message"
+                                rows="4"
+                                placeholder="메시지를 입력하세요..."
+                                class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-accent transition-colors resize-none"
+                            ></textarea>
+                            <!-- resize-none = 크기 조절 핸들 숨김 -->
+                        </div>
+
+                        <!-- 전송 버튼 -->
+                        <button type="submit" class="w-full py-3 bg-white text-primary font-semibold rounded-lg hover:bg-gray-100 transition-colors">
+                            메시지 보내기
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- 🦶 Footer (하단) -->
+    <!-- ====================================== -->
+    <footer class="py-8 px-4 bg-primary-dark text-white/60">
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- 저작권 표시 -->
+            <p class="mb-4">© 2024 김성은. All rights reserved.</p>
+
+            <!-- 네비게이션 링크 -->
+            <div class="flex justify-center gap-6 text-sm">
+                <a href="#home" class="hover:text-white transition-colors">홈</a>
+                <a href="#about" class="hover:text-white transition-colors">소개</a>
+                <a href="#skills" class="hover:text-white transition-colors">기술</a>
+                <a href="#projects" class="hover:text-white transition-colors">프로젝트</a>
+                <a href="#contact" class="hover:text-white transition-colors">연락처</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ⬆️ 맨 위로 가기 버튼 -->
+    <button id="scroll-top-btn" class="fixed bottom-8 right-8 w-12 h-12 bg-accent hover:bg-accent-light text-primary rounded-full shadow-lg flex items-center justify-center transition-all transform hover:scale-110 opacity-0 invisible">
+        <!--
+            🎨 클래스 설명:
+            - fixed bottom-8 right-8: 화면 오른쪽 아래에 고정
+            - opacity-0 invisible: 처음에는 안 보임 (스크롤하면 나타남)
+        -->
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <!-- ====================================== -->
+    <!-- 📜 JavaScript 파일 연결 -->
+    <!-- ====================================== -->
+    <!-- 모든 HTML이 로드된 후에 JavaScript 실행 -->
+    <script src="script.js"></script>
+</body>
+</html>
